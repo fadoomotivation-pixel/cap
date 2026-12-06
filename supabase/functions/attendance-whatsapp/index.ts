@@ -945,6 +945,24 @@ function buildEveningSummary(rows: Row[], dateStr: string): string | null {
   return L.join("\n");
 }
 
+// The send URL may be overridden from the database (cb_integration_secrets
+// 'wa_webhook_url'), so the WhatsApp route can be moved without touching the
+// project's secrets - e.g. to a named sender session /p/<name>/send.
+let waUrlCache: string | null | undefined;
+async function waWebhookUrl(): Promise<string | undefined> {
+  if (waUrlCache === undefined) {
+    try {
+      const c = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+      const { data } = await c.from("cb_integration_secrets").select("secret")
+        .eq("name", "wa_webhook_url").maybeSingle();
+      waUrlCache = data?.secret ?? null;
+    } catch {
+      waUrlCache = null;
+    }
+  }
+  return waUrlCache ?? Deno.env.get("WA_WEBHOOK_URL") ?? undefined;
+}
+
 /**
  * One send, reported honestly.
  *
@@ -960,7 +978,7 @@ function buildEveningSummary(rows: Row[], dateStr: string): string | null {
  * break the template.
  */
 async function sendPlain(to: string, text: string) {
-  const url = Deno.env.get("WA_WEBHOOK_URL");
+  const url = await waWebhookUrl();
   if (!url) return { to, ok: false, detail: "WA_WEBHOOK_URL is not set" };
   const template = Deno.env.get("WA_PAYLOAD_TEMPLATE");
   const headers: Record<string, string> = { "Content-Type": "application/json" };
@@ -1432,7 +1450,7 @@ Deno.serve(async (req) => {
       return json({ sent: false, dry_run: true, kind, target: targets.join(", "), text });
     }
 
-    const url = Deno.env.get("WA_WEBHOOK_URL");
+    const url = await waWebhookUrl();
     if (!url) {
       return json({ sent: false, reason: "WA_WEBHOOK_URL is not set", text });
     }
