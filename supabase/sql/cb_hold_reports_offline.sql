@@ -148,7 +148,7 @@ begin
         select 1 from cb_held_reports
          where report_date = v_today and released_at is null and kind <> p_kind) then
         perform net.http_post(
-          url := 'https://rqgkzamuohdvttnkluzn.supabase.co/functions/v1/attendance-whatsapp',
+          url := 'https://emeoicbzvlmdaqoszptp.supabase.co/functions/v1/attendance-whatsapp',
           headers := jsonb_build_object('Content-Type','application/json','x-cron-secret', v_secret),
           body := jsonb_build_object('kind', p_kind, 'notice', 'held', 'machine', v_m));
       end if;
@@ -157,7 +157,7 @@ begin
   end if;
 
   select net.http_post(
-    url := 'https://rqgkzamuohdvttnkluzn.supabase.co/functions/v1/attendance-whatsapp',
+    url := 'https://emeoicbzvlmdaqoszptp.supabase.co/functions/v1/attendance-whatsapp',
     headers := jsonb_build_object('Content-Type','application/json','x-cron-secret', v_secret),
     body := jsonb_build_object('kind', p_kind)
   ) into v_id;
@@ -211,7 +211,7 @@ begin
 
     select secret into v_secret from cb_integration_secrets where name = 'report_cron';
     perform net.http_post(
-      url := 'https://rqgkzamuohdvttnkluzn.supabase.co/functions/v1/attendance-whatsapp',
+      url := 'https://emeoicbzvlmdaqoszptp.supabase.co/functions/v1/attendance-whatsapp',
       headers := jsonb_build_object('Content-Type','application/json','x-cron-secret', v_secret),
       body := jsonb_build_object('kind', h.kind, 'delayed', jsonb_build_object(
         'offline_since', coalesce(to_jsonb(h.offline_since) #>> '{}', v_m->>'offline_from'),

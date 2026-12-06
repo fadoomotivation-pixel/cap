@@ -59,7 +59,7 @@ param(
 
 # ── Settings ────────────────────────────────────────────────────────────────
 $Mdb          = 'C:\Program Files (x86)\essl\eTimeTrackLite\eTimeTrackLite1.mdb'
-$SupabaseUrl  = 'https://rqgkzamuohdvttnkluzn.supabase.co'
+$SupabaseUrl  = 'https://emeoicbzvlmdaqoszptp.supabase.co'
 $AnonKey      = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxZ2t6YW11b2hkdnR0bmtsdXpuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5MTcwNDcsImV4cCI6MjA5NjQ5MzA0N30.d2S9YT7AtTHytz5DN067mqA4CMyxIF2KnL5awwaOoBQ'
 
 #   Supabase → SQL Editor →

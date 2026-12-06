@@ -9,7 +9,7 @@
   "rewrites": [
     {
       "source": "/iclock/:path*",
-      "destination": "https://rqgkzamuohdvttnkluzn.supabase.co/functions/v1/essl-adms/:path*"
+      "destination": "https://emeoicbzvlmdaqoszptp.supabase.co/functions/v1/essl-adms/:path*"
     },
     {
       "source": "/(.*)",

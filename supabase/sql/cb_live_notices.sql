@@ -56,7 +56,7 @@ begin
     from public.cb_integration_secrets where name = 'report_cron';
 
   select net.http_post(
-    url     := 'https://rqgkzamuohdvttnkluzn.supabase.co/functions/v1/attendance-whatsapp',
+    url     := 'https://emeoicbzvlmdaqoszptp.supabase.co/functions/v1/attendance-whatsapp',
     headers := jsonb_build_object(
       'Content-Type',  'application/json',
       'x-cron-secret', v_secret
