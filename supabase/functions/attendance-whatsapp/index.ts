@@ -1040,7 +1040,12 @@ Deno.serve(async (req) => {
 
     // Two callers, two proofs. The cron secret is a header rather than a body
     // field so it never ends up in a log line that records the payload.
-    const cronSecret = Deno.env.get("CRON_SECRET");
+    // CRON_SECRET may also live in the database (cb_integration_secrets
+    // 'report_cron'), which is where the SQL side reads it from - so the two
+    // halves cannot drift apart when the project is moved.
+    const cronSecret = Deno.env.get("CRON_SECRET") ??
+      (await admin.from("cb_integration_secrets").select("secret")
+        .eq("name", "report_cron").maybeSingle()).data?.secret ?? null;
     const viaCron = !!cronSecret &&
       req.headers.get("x-cron-secret") === cronSecret;
 
