@@ -90,7 +90,7 @@ function waNumber(raw: string): string {
 
 const authHeaders = () => {
   const h: Record<string, string> = { "Content-Type": "application/json" };
-  const token = Deno.env.get("WA_WEBHOOK_TOKEN");
+  const token = (Deno.env.get("WA_WEBHOOK_TOKEN") ?? Deno.env.get("BAILEYS_SECRET"));
   if (token) h["Authorization"] = `Bearer ${token}`;
   return h;
 };

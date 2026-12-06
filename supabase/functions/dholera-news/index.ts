@@ -781,7 +781,7 @@ async function sendWhatsApp(to: string, text: string) {
   if (!url) return { to, ok: false, detail: "WA_WEBHOOK_URL is not set" };
   const template = Deno.env.get("WA_PAYLOAD_TEMPLATE");
   const headers: Record<string, string> = { "Content-Type": "application/json" };
-  const token = Deno.env.get("WA_WEBHOOK_TOKEN");
+  const token = (Deno.env.get("WA_WEBHOOK_TOKEN") ?? Deno.env.get("BAILEYS_SECRET"));
   if (token) {
     const name = Deno.env.get("WA_AUTH_HEADER") ?? "Authorization";
     headers[name] = name.toLowerCase() === "authorization" ? `Bearer ${token}` : token;
